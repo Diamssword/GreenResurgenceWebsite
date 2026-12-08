@@ -120,9 +120,9 @@
                                                 {#if sub.images}
                                                     {#each sub.images as skin}
                                                         {#if skin.subs}
-                                                            <DrawerButton index={l} category={subk} {layer} {skinEditor} texture={skin} onclick={(sub) => pickTexture(layer, l, { subs: skin.id, category: subk, id: sub.id })} />
+                                                            <DrawerButton index={i1%2==0?l:l+1} category={subk} {layer} {skinEditor} texture={skin} onclick={(sub) => pickTexture(layer, i1%2==0?l:l+1, { subs: skin.id, category: subk, id: sub.id })} />
                                                         {:else}
-                                                            <PartButton {layer} index={l} category={subk} {skinEditor} texture={skin} onclear={() => pickTexture(layer, l)} onclick={() => pickTexture(layer, l, { id: skin.id, subs: subk })} />
+                                                            <PartButton {layer} index={i1%2==0?l:l+1} category={subk} {skinEditor} texture={skin} onclear={() => pickTexture(layer, i1%2==0?l:l+1)} onclick={() => pickTexture(layer, i1%2==0?l:l+1, { id: skin.id, subs: subk })} />
                                                         {/if}
                                                     {/each}
                                                 {/if}
